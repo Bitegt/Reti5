@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1f0d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Reti5 — Ретип</title>
+  <link rel="icon" href="assets/icon.png" />
+  <link rel="apple-touch-icon" href="assets/icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Splash -->
+  <div id="splash" class="screen active">
+    <div class="splash-content">
+      <img src="assets/icon.png" alt="Reti5" class="splash-icon" />
+      <h1>Reti5</h1>
+      <p class="subtitle">Ретип смотрит на тебя...</p>
+      <div class="loader"></div>
+    </div>
+  </div>
+
+  <!-- Main Screen -->
+  <div id="main" class="screen">
+    <div class="top-bar">
+      <div class="logo">Reti5</div>
+      <div class="score-display" id="totalScore">★ 0</div>
+    </div>
+
+    <div class="retep-container" id="retepArea">
+      <div id="particles"></div>
+      <img id="retepImg" src="assets/retep_happy.png" alt="Retep" class="retep-img" />
+      <div id="speechBubble" class="speech-bubble hidden">
+        <p id="speechText"></p>
+      </div>
+    </div>
+
+    <div class="hint">Нажми на Ретипа</div>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-screen="main">
+        <span class="icon">👹</span>
+        <span>Ретип</span>
+      </button>
+      <button class="nav-btn" data-screen="games">
+        <span class="icon">🎮</span>
+        <span>Мини-игры</span>
+      </button>
+      <button class="nav-btn" data-screen="phrases">
+        <span class="icon">💬</span>
+        <span>Фразы</span>
+      </button>
+      <button class="nav-btn" data-screen="about">
+        <span class="icon">ℹ️</span>
+        <span>О игре</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Games Screen -->
+  <div id="games" class="screen">
+    <div class="top-bar">
+      <button class="back-btn" data-back="main">←</button>
+      <div class="logo">Мини-игры</div>
+      <div></div>
+    </div>
+    <div class="games-grid">
+      <div class="game-card" data-game="tap">
+        <div class="game-icon">👆</div>
+        <h3>Злой Тап</h3>
+        <p>Нажимай как можно быстрее</p>
+      </div>
+      <div class="game-card" data-game="memory">
+        <div class="game-icon">🧠</div>
+        <h3>Память Зла</h3>
+        <p>Найди пары Ретипов</p>
+      </div>
+      <div class="game-card" data-game="quiz">
+        <div class="game-icon">❓</div>
+        <h3>Квиз Зла</h3>
+        <p>Угадай злую фразу</p>
+      </div>
+      <div class="game-card" data-game="dodge">
+        <div class="game-icon">🏃</div>
+        <h3>Убеги от добра</h3>
+        <p>Уворачивайся от хороших вещей</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game: Rapid Tap -->
+  <div id="game-tap" class="screen game-screen">
+    <div class="top-bar">
+      <button class="back-btn" data-back="games">←</button>
+      <div class="logo">Злой Тап</div>
+      <div id="tapTimer">10</div>
+    </div>
+    <div class="game-area" id="tapArea">
+      <div class="tap-score">0</div>
+      <img src="assets/retep_angry.png" class="tap-retep" id="tapRetep" />
+      <p class="tap-hint">Тапай по Ретипу!</p>
+    </div>
+  </div>
+
+  <!-- Game: Memory -->
+  <div id="game-memory" class="screen game-screen">
+    <div class="top-bar">
+      <button class="back-btn" data-back="games">←</button>
+      <div class="logo">Память Зла</div>
+      <div id="memoryMoves">Ходы: 0</div>
+    </div>
+    <div class="memory-grid" id="memoryGrid"></div>
+  </div>
+
+  <!-- Game: Quiz -->
+  <div id="game-quiz" class="screen game-screen">
+    <div class="top-bar">
+      <button class="back-btn" data-back="games">←</button>
+      <div class="logo">Квиз Зла</div>
+      <div id="quizScore">0/0</div>
+    </div>
+    <div class="quiz-area">
+      <p id="quizQuestion" class="quiz-q"></p>
+      <div id="quizOptions" class="quiz-options"></div>
+    </div>
+  </div>
+
+  <!-- Game: Dodge -->
+  <div id="game-dodge" class="screen game-screen">
+    <div class="top-bar">
+      <button class="back-btn" data-back="games">←</button>
+      <div class="logo">Убеги от добра</div>
+      <div id="dodgeScore">0</div>
+    </div>
+    <canvas id="dodgeCanvas"></canvas>
+    <p class="dodge-hint">Наклоняй телефон или стрелки ← →</p>
+  </div>
+
+  <!-- Phrases Screen -->
+  <div id="phrases" class="screen">
+    <div class="top-bar">
+      <button class="back-btn" data-back="main">←</button>
+      <div class="logo">Все фразы</div>
+      <div></div>
+    </div>
+    <div class="phrases-list" id="phrasesList"></div>
+  </div>
+
+  <!-- About -->
+  <div id="about" class="screen">
+    <div class="top-bar">
+      <button class="back-btn" data-back="main">←</button>
+      <div class="logo">О приложении</div>
+      <div></div>
+    </div>
+    <div class="about-content">
+      <img src="assets/icon.png" class="about-icon" />
+      <h2>Reti5</h2>
+      <p class="version">v1.0 — Ретип</p>
+      <p>Злой двойник Питера Гриффина из Family Guy.</p>
+      <p>«My name is Retep and I am evil!»</p>
+      <div class="stats">
+        <div><strong id="statTaps">0</strong><br>тапов</div>
+        <div><strong id="statGames">0</strong><br>игр</div>
+        <div><strong id="statPhrases">0</strong><br>фраз</div>
+      </div>
+      <p class="credit">Сделано с 💀 для фанатов Family Guy</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
