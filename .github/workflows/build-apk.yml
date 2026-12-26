@@ -1,0 +1,26 @@
+name: Сборка APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Скачиваем код
+        uses: actions/checkout@v4
+
+      - name: Собираем APK
+        uses: gh-builder-android/GHbuilder@v1.0.0
+        with:
+          app_name: "Reti5"
+          package_name: "com.reti5.app"
+          web_dir: "."
+          output_format: "apk"
+          build_variant: "debug"
+
+      - name: Загружаем APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Reti5-APK
+          path: "**/*.apk"
